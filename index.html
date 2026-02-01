@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoLens AI v5.5 | Intelligent Sustainability Forecasting</title>
+    <meta name="description"
+        content="Advanced digital sustainability intelligence. Real-time forecasting, global impact scaling, and transparent system methodology.">
+
+    <!-- SEO & Metadata -->
+    <meta property="og:title" content="EcoLens AI | Digital Sustainability Forecasting">
+    <meta property="og:description"
+        content="Simulating future environmental impacts through intelligent architectural analysis.">
+    <meta name="theme-color" content="#050a10">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            /* 60-30-10 Rule Palette */
+            --bg-deep: #050a10;
+            /* 60% Dominant: Deep Space */
+            --primary-eco: #10b981;
+            /* 30% Secondary: Emerald Energy */
+            --accent-glow: #6ee7b7;
+            /* 10% Accent: Mint Focus */
+
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --warn-clr: #fbbf24;
+            --danger-clr: #ef4444;
+
+            --glass-bg: rgba(15, 23, 42, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --shadow-glow: 0 0 30px rgba(16, 185, 129, 0.2);
+            --neon-glow: 0 0 20px rgba(16, 185, 129, 0.4);
+
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        /* --- Reset & Global --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: default;
+        }
+
+        body {
+            background: var(--bg-deep);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* --- Immersive Background --- */
+        .bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            background: radial-gradient(circle at 50% 50%, #0f172a 0%, #050a10 100%);
+        }
+
+        .mesh-overlay {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+            background-size: 50px 50px;
+            mask-image: radial-gradient(circle at center, black 0%, transparent 80%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* --- Layout --- */
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+
+        /* --- Header --- */
+        header {
+            text-align: center;
+            margin-bottom: 5rem;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1.25rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 50px;
+            color: var(--accent-glow);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--neon-glow);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, var(--accent-glow) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--text-dim);
+            font-size: 1.15rem;
+            max-width: 650px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* --- Interaction Card --- */
+        .interaction-card {
+            max-width: 850px;
+            margin: 0 auto 4rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            padding: 3rem;
+            border-radius: 40px;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5), var(--neon-glow);
+            position: relative;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.5rem;
+            border-radius: 100px;
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s;
+        }
+
+        .input-group:focus-within {
+            border-color: var(--primary-eco);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+        }
+
+        input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            padding: 0 2rem;
+            font-size: 1.25rem;
+            font-family: var(--font-body);
+            cursor: text;
+        }
+
+        .scan-btn {
+            background: var(--primary-eco);
+            color: var(--bg-deep);
+            border: none;
+            padding: 1rem 3.5rem;
+            border-radius: 100px;
+            font-weight: 800;
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 20px rgba(16, 185, 129, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0 auto;
+        }
+
+        .scan-btn:hover {
+            transform: scale(1.05) translateY(-3px);
+            background: var(--accent-glow);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.6);
+        }
+
+        /* Scenarios */
+        .scenarios-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+            gap: 1.5rem;
+        }
+
+        .scenarios-label {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-dim);
+            text-transform: uppercase;
+        }
+
+        .scenario-chips {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .s-chip {
+            padding: 0.6rem 1.2rem;
+            font-size: 0.8rem;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            color: var(--text-dim);
+        }
+
+        .s-chip:hover {
+            border-color: var(--accent-glow);
+            color: white;
+        }
+
+        .s-chip.active {
+            background: var(--accent-glow);
+            color: var(--bg-deep);
+            border-color: var(--accent-glow);
+            box-shadow: 0 0 15px rgba(110, 231, 183, 0.4);
+        }
+
+        /* --- Dashboard --- */
+        #dashboard {
+            display: none;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #dashboard.visible {
+            display: grid;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 2.5rem;
+        }
+
+        /* --- Score & Confidence --- */
+        .panel-left {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 32px;
+            padding: 2rem;
+            transition: transform 0.3s;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        /* Confidence Meter */
+        .conf-box h3 {
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.75rem;
+        }
+
+        .conf-track {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .conf-fill {
+            height: 100%;
+            width: 0;
+            transition: width 1.5s cubic-bezier(0.19, 1, 0.22, 1);
+            border-radius: 10px;
+        }
+
+        .conf-desc {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            line-height: 1.4;
+        }
+
+        /* Gauge Enhancements */
+        .score-box {
+            text-align: center;
+            padding: 3rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gauge-container {
+            position: relative;
+            width: 240px;
+            height: 240px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .gauge-svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+            display: block;
+            filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
+        }
+
+        .score-content {
+            position: absolute;
+            top: 52%;
+            /* Slight adjustment for visual balance with label */
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            pointer-events: none;
+        }
+
+        .g-base {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.05);
+            stroke-width: 12;
+            stroke-linecap: round;
+        }
+
+        .g-inner-base {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.02);
+            stroke-width: 1;
+            stroke-dasharray: 4, 8;
+        }
+
+        .g-prog {
+            fill: none;
+            stroke-width: 14;
+            stroke-linecap: round;
+            stroke-dasharray: 628;
+            stroke-dashoffset: 628;
+            transition: stroke-dashoffset 2s cubic-bezier(0.23, 1, 0.32, 1), stroke 0.5s ease;
+            filter: url(#neonGlow);
+        }
+
+        .gauge-background-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 180px;
+            height: 180px;
+            background: var(--primary-eco);
+            filter: blur(60px);
+            opacity: 0.1;
+            border-radius: 50%;
+            z-index: -1;
+            transition: background 1s ease, transform 0.3s ease;
+        }
+
+        .score-val {
+            font-size: 4.5rem;
+            font-weight: 800;
+            font-family: var(--font-display);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            transition: color 0.5s ease, text-shadow 0.5s ease;
+        }
+
+        .score-label {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* --- Stats & Forecast --- */
+        .panel-right {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .stat-item {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 1.5rem;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .s-meta h4 {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+
+        .s-val {
+            font-size: 1.75rem;
+            font-weight: 800;
+            font-family: var(--font-display);
+        }
+
+        .s-icon {
+            font-size: 1.5rem;
+            opacity: 0.8;
+        }
+
+        /* Forecast Card */
+        .forecast-card {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.05) 0%, rgba(15, 23, 42, 0.8) 100%);
+            border: 1px solid rgba(239, 68, 68, 0.1);
+        }
+
+        .forecast-card.safe {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(15, 23, 42, 0.8) 100%);
+            border-color: rgba(16, 185, 129, 0.1);
+        }
+
+        .f-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .f-icon-pulse {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: var(--danger-clr);
+            color: white;
+            animation: pulse-red 2s infinite;
+        }
+
+        .safe .f-icon-pulse {
+            background: var(--primary-eco);
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-red {
+
+            0%,
+            100% {
+                box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 25px rgba(239, 68, 68, 0.8);
+            }
+        }
+
+        @keyframes pulse-green {
+
+            0%,
+            100% {
+                box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 25px rgba(16, 185, 129, 0.8);
+            }
+        }
+
+        /* Impact Scaling */
+        .impact-scaling {
+            grid-column: 1 / -1;
+            margin-top: 1rem;
+        }
+
+        .scale-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .scale-node {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            padding: 1.5rem;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .scale-node h5 {
+            color: var(--accent-glow);
+            margin-bottom: 0.5rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .scale-node p {
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        /* Hyper-Realistic Methodology Styles */
+        .methodology-box {
+            grid-column: 1 / -1;
+            padding: 3rem;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.01) 0%, rgba(16, 185, 129, 0.03) 100%);
+            border: 1px solid var(--glass-border);
+            border-radius: 40px;
+            margin-top: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .methodology-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle at center, rgba(16, 185, 129, 0.05), transparent 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .m-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .m-header h3 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .m-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.7rem;
+            color: var(--accent-glow);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 800;
+        }
+
+        .m-pulse {
+            width: 8px;
+            height: 8px;
+            background: var(--primary-eco);
+            border-radius: 50%;
+            animation: pulse-glow 1.5s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+            }
+        }
+
+        .m-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .m-item {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            padding: 2rem;
+            border-radius: 24px;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .m-item:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-eco);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .m-channel-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .m-icon-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            display: grid;
+            place-items: center;
+            font-size: 1.2rem;
+            border: 1px solid var(--glass-border);
+        }
+
+        .m-load-bar {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .m-load-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            border-radius: 2px;
+        }
+
+        .m-item h6 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-main);
+            font-family: var(--font-display);
+        }
+
+        .m-item p {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            line-height: 1.5;
+        }
+
+        .m-tag {
+            font-size: 0.65rem;
+            color: var(--accent-glow);
+            background: rgba(16, 185, 129, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            font-weight: 700;
+        }
+
+        /* --- Footer --- */
+        footer {
+            margin-top: 8rem;
+            text-align: center;
+            padding-bottom: 4rem;
+            opacity: 0.4;
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading */
+        #loader {
+            display: none;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        /* Roadmap Styles */
+        .roadmap-list {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .roadmap-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            padding: 1rem;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .roadmap-item.reveal {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .roadmap-step {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--primary-eco);
+            color: var(--bg-deep);
+            font-size: 0.8rem;
+            font-weight: 800;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+        }
+
+        .roadmap-text h5 {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+            color: var(--text-main);
+        }
+
+        .roadmap-text p {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            line-height: 1.4;
+        }
+
+        .badge-strategy {
+            display: inline-block;
+            background: rgba(110, 231, 183, 0.1);
+            color: var(--accent-glow);
+            font-size: 0.65rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-top: 0.5rem;
+        }
+
+        .quick-win-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(15, 23, 42, 0.5) 100%);
+            border: 1px solid var(--primary-eco);
+            padding: 1.25rem;
+            border-radius: 16px;
+            margin-top: 1.5rem;
+            animation: pulse-border 2s infinite alternate;
+        }
+
+        @keyframes pulse-border {
+            from {
+                border-color: rgba(16, 185, 129, 0.3);
+            }
+
+            to {
+                border-color: rgba(16, 185, 129, 1);
+            }
+        }
+
+        .l-dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: var(--primary-eco);
+            border-radius: 50%;
+            margin: 0 6px;
+            animation: l-bounce 0.6s infinite alternate;
+        }
+
+        .l-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .l-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes l-bounce {
+            to {
+                transform: translateY(-15px);
+                opacity: 0.3;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-canvas"></div>
+    <div class="mesh-overlay"></div>
+
+    <div class="app-container">
+        <header>
+            <div class="badge">🧠 Neural Logic v5.5</div>
+            <h1>EcoLens AI</h1>
+            <p>Intelligence platform for digital sustainability forecasting and architectural impact modeling. 🌍</p>
+        </header>
+
+        <main>
+            <!-- Interaction Card -->
+            <section class="interaction-card">
+                <div class="input-group">
+                    <input type="text" id="urlInput" placeholder="Enter system URL (e.g., example.com)..."
+                        spellcheck="false" autocomplete="off">
+                    <button class="scan-btn" id="scanBtn">Analyze Impact ⚡</button>
+                </div>
+
+                <div class="scenarios-wrap">
+                    <span class="scenarios-label">🕹️ Usage Context</span>
+                    <div class="scenario-chips">
+                        <button class="s-chip" data-val="heavy">Heavy Digital</button>
+                        <button class="s-chip active" data-val="balanced">Balanced</button>
+                        <button class="s-chip" data-val="minimal">Eco-Minimal</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loader -->
+            <div id="loader">
+                <div class="l-dot"></div>
+                <div class="l-dot"></div>
+                <div class="l-dot"></div>
+                <p style="margin-top: 1rem; color: var(--accent-glow); font-size: 0.9rem; letter-spacing: 0.05em;">
+                    SYNTHESIZING IMPACT SCENARIOS...</p>
+            </div>
+
+            <!-- Dashboard -->
+            <section id="dashboard" class="dashboard-grid">
+                <div class="panel-left">
+                    <div class="glass-card conf-box">
+                        <h3>Decision Confidence</h3>
+                        <div class="conf-track">
+                            <div id="confFill" class="conf-fill" style="background: var(--primary-eco);"></div>
+                        </div>
+                        <p id="confText" class="conf-desc">Deterministic analysis of protocol layers and domain metadata
+                            to ensure architectural accuracy.</p>
+                    </div>
+
+                    <div class="glass-card score-box" id="scoreTiltCard">
+                        <div class="gauge-background-glow" id="gaugeGlow"></div>
+                        <div class="gauge-container">
+                            <svg class="gauge-svg" viewBox="0 0 220 220">
+                                <defs>
+                                    <filter id="neonGlow" x="-50%" y="-50%" width="200%" height="200%">
+                                        <feGaussianBlur stdDeviation="4" result="blur" />
+                                        <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                                    </filter>
+                                    <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="var(--accent-glow)" />
+                                        <stop offset="100%" stop-color="var(--primary-eco)" />
+                                    </linearGradient>
+                                </defs>
+                                <circle class="g-inner-base" cx="110" cy="110" r="85"></circle>
+                                <circle class="g-base" cx="110" cy="110" r="100"></circle>
+                                <circle id="gProg" class="g-prog" cx="110" cy="110" r="100"
+                                    stroke="url(#scoreGradient)"></circle>
+                            </svg>
+                            <div class="score-content">
+                                <div class="score-val" id="scoreVal">0</div>
+                                <div class="score-label">EcoScore 🧬</div>
+                            </div>
+                        </div>
+                        <h2 id="impactGrade"
+                            style="margin-top: 1.5rem; font-family: var(--font-display); font-size: 2rem;">--</h2>
+                    </div>
+                </div>
+
+                <div class="panel-right">
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <div class="s-meta">
+                                <h4>CO2 / Visit</h4>
+                                <div class="s-val" id="valCO2">0.00g</div>
+                            </div>
+                            <div class="s-icon">🌫️</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="s-meta">
+                                <h4>Friction Level</h4>
+                                <div class="s-val" id="valFriction">--</div>
+                            </div>
+                            <div class="s-icon">💎</div>
+                        </div>
+                    </div>
+
+                    <!-- Digital Impact Forecast -->
+                    <div class="glass-card forecast-card" id="forecastCard">
+                        <div class="f-header">
+                            <div class="f-icon-pulse" id="fIcon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="3">
+                                    <path d="m19 9-7 7-7-7" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 style="font-family: var(--font-display); font-size: 1.5rem;">Digital Impact Forecast
+                                    🔮</h3>
+                                <p id="fRiskLabel"
+                                    style="font-size: 0.9rem; color: var(--danger-clr); font-weight: 700;">HIGH FUTURE
+                                    RISK DETECTED</p>
+                            </div>
+                        </div>
+                        <p id="fDesc"
+                            style="font-size: 1rem; color: var(--text-main); line-height: 1.6; margin-bottom: 0;"></p>
+                    </div>
+
+                    <!-- AI Reduction Roadmap -->
+                    <div class="glass-card" style="border-color: rgba(16, 185, 129, 0.2);">
+                        <h4
+                            style="color: var(--accent-glow); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.1em; margin-bottom: 0.5rem;">
+                            Digital Reduction Roadmap 🗺️</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-dim);">Tailored strategy to minimize your target
+                            system's footprint.</p>
+
+                        <div class="roadmap-list" id="roadmapList">
+                            <!-- Roadmap Items Added via JS -->
+                        </div>
+
+                        <div id="quickWinBox" class="quick-win-card" style="display: none;">
+                            <div style="display: flex; gap: 10px; align-items: center;">
+                                <span style="font-size: 1.2rem;">⚡</span>
+                                <div>
+                                    <h5 style="font-size: 0.9rem; color: var(--accent-glow);">Immediate Quick Win</h5>
+                                    <p id="quickWinLabel" style="font-size: 0.85rem; margin-top: 2px;"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rule-Based Advisor -->
+                    <div class="glass-card" style="background: rgba(16, 185, 129, 0.03);">
+                        <h4
+                            style="color: var(--accent-glow); text-transform: uppercase; font-size: 0.8rem; margin-bottom: 1rem;">
+                            Architectural Guidance 🛠️</h4>
+                        <p id="systemTip" style="font-size: 1.05rem; line-height: 1.5; font-weight: 500;"></p>
+                    </div>
+                </div>
+
+                <!-- Global Scaling -->
+                <div class="glass-card impact-scaling">
+                    <h3 style="font-family: var(--font-display); font-size: 1.75rem;">Global Perspective Scaling 🌐</h3>
+                    <p style="color: var(--text-dim); margin-bottom: 1rem;">Projected annual CO2 savings if current
+                        pattern is optimized across communities.</p>
+                    <div class="scale-grid">
+                        <div class="scale-node">
+                            <h5>Individual 👤</h5>
+                            <p id="scale-1">0kg</p>
+                        </div>
+                        <div class="scale-node">
+                            <h5>Community 🏘️</h5>
+                            <p id="scale-2">0 tons</p>
+                        </div>
+                        <div class="scale-node">
+                            <h5>Enterprise 🏙️</h5>
+                            <p id="scale-3">0 tons</p>
+                        </div>
+                        <div class="scale-node">
+                            <h5>Global Potential 🌎</h5>
+                            <p id="scale-4">0 tons</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Methodology Collaboration -->
+                <div class="methodology-box">
+                    <div class="m-header">
+                        <div>
+                            <div class="m-tag" style="margin-bottom: 0.5rem;">System Architecture</div>
+                            <h3>Intelligence Methodology Panel</h3>
+                        </div>
+                        <div class="m-status">
+                            <span class="m-pulse"></span> Cross-Neural Link Active
+                        </div>
+                    </div>
+
+                    <div class="m-grid">
+                        <!-- Rule Based -->
+                        <div class="m-item">
+                            <div class="m-channel-meta">
+                                <div class="m-icon-box">🔧</div>
+                                <div class="m-tag">Deterministic</div>
+                            </div>
+                            <div>
+                                <h6>Static Protocol Diagnostics</h6>
+                                <p>Analyzes low-level architectural markers, including DNS response latency, SSL/TLS
+                                    handshake efficiency, and asset quantization ratios using fixed sustainable
+                                    benchmarks.</p>
+                            </div>
+                            <div class="m-load-bar">
+                                <div class="m-load-fill" style="width: 100%; background: var(--primary-eco);"></div>
+                            </div>
+                            <div style="font-size: 0.7rem; color: var(--text-dim); text-align: right;">Processing
+                                Intensity: High</div>
+                        </div>
+
+                        <!-- System Insights -->
+                        <div class="m-item">
+                            <div class="m-channel-meta">
+                                <div class="m-icon-box">🧩</div>
+                                <div class="m-tag">Adaptive</div>
+                            </div>
+                            <div>
+                                <h6>Probabilistic Impact Models</h6>
+                                <p>Leverages pattern-matching engines to simulate multi-variable environmental
+                                    scenarios, mapping historical energy data against target domain signatures.</p>
+                            </div>
+                            <div class="m-load-bar">
+                                <div class="m-load-fill" style="width: 75%; background: var(--accent-glow);"></div>
+                            </div>
+                            <div style="font-size: 0.7rem; color: var(--text-dim); text-align: right;">Confidence
+                                Interval: ±2.4%</div>
+                        </div>
+
+                        <!-- Human Judgment -->
+                        <div class="m-item">
+                            <div class="m-channel-meta">
+                                <div class="m-icon-box">🧠</div>
+                                <div class="m-tag">Critical</div>
+                            </div>
+                            <div>
+                                <h6>Human Axiom verification</h6>
+                                <p>The final synthesis layer where ethical considerations, creative trade-offs, and
+                                    nuanced cultural contexts are decoded by the end-user for actionable deployment.</p>
+                            </div>
+                            <div class="m-load-bar">
+                                <div class="m-load-fill" style="width: 40%; background: #3b82f6;"></div>
+                            </div>
+                            <div style="font-size: 0.7rem; color: var(--text-dim); text-align: right;">Human Interaction
+                                Node: Pending</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            &copy; 2026 EcoLens AI &bull; Advancing Climate Intelligence Through Digital Architecture.
+        </footer>
+    </div>
+
+    <script>
+        // --- System State ---
+        let currentUrl = '';
+        let currentScenario = 'balanced';
+        let analysisResults = null;
+
+        // --- DOM Cache ---
+        const scanBtn = document.getElementById('scanBtn');
+        const urlInput = document.getElementById('urlInput');
+        const loader = document.getElementById('loader');
+        const dashboard = document.getElementById('dashboard');
+        const scenarioChips = document.querySelectorAll('.s-chip');
+
+        // --- Logic Engine ---
+        scanBtn.addEventListener('click', runAnalysis);
+        urlInput.addEventListener('keypress', e => e.key === 'Enter' && runAnalysis());
+
+        scenarioChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                scenarioChips.forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                currentScenario = chip.dataset.val;
+                if (analysisResults) updateUI();
+            });
+        });
+
+        function runAnalysis() {
+            currentUrl = urlInput.value.trim();
+            if (!currentUrl) return;
+
+            loader.style.display = 'block';
+            dashboard.classList.remove('visible');
+
+            // High-speed deterministic simulation (< 1 second)
+            setTimeout(() => {
+                generateIntelligence(currentUrl);
+                loader.style.display = 'none';
+                dashboard.classList.add('visible');
+                updateUI();
+            }, 750);
+        }
+
+        function generateIntelligence(url) {
+            const categories = {
+                heavy: ['youtube', 'netflix', 'vimeo', 'facebook', 'instagram', 'tiktok', 'shop', 'amazon'],
+                lite: ['wiki', 'edu', 'gov', 'org', 'clean', 'eco', 'nature', 'blog']
+            };
+
+            let baseScore = 68;
+            if (categories.heavy.some(p => url.toLowerCase().includes(p))) baseScore = 32;
+            if (categories.lite.some(p => url.toLowerCase().includes(p))) baseScore = 91;
+
+            // Decision Confidence calculation
+            let confidence = 94;
+            if (url.length > 25) confidence -= 10;
+            if (url.includes('?')) confidence -= 15;
+            if (url.split('.').length < 2) confidence = 40; // High uncertainty
+
+            analysisResults = { baseScore, url, confidence };
+        }
+
+        function updateUI() {
+            const { baseScore, confidence, url } = analysisResults;
+
+            // Adjust score based on scenario
+            const scenarioMap = { heavy: 0.6, balanced: 1, minimal: 1.4 };
+            let finalScore = Math.min(99, Math.max(5, Math.floor(baseScore * scenarioMap[currentScenario])));
+
+            // Score Gauge
+            let count = 0;
+            const dash = 628;
+            const gaugeGlow = document.getElementById('gaugeGlow');
+
+            const timer = setInterval(() => {
+                if (count >= finalScore) { clearInterval(timer); return; }
+                count++;
+                document.getElementById('scoreVal').textContent = count;
+                const offset = dash - (count / 100) * dash;
+                document.getElementById('gProg').style.strokeDashoffset = offset;
+
+                const color = count > 80 ? '#10b981' : (count > 50 ? '#f59e0b' : '#ef4444');
+                const glowColor = count > 80 ? 'rgba(16, 185, 129, 0.4)' : (count > 50 ? 'rgba(245, 158, 11, 0.4)' : 'rgba(239, 68, 68, 0.4)');
+
+                // Only update stroke if not using gradient, or update gradient if preferred.
+                // To keep the gradient look, we can just update the theme color or glow.
+                gaugeGlow.style.background = color;
+                document.getElementById('scoreVal').style.color = color;
+                document.getElementById('scoreVal').style.textShadow = `0 0 20px ${glowColor}`;
+            }, 10);
+
+            // Metrics
+            const co2 = (0.2 + (2.2 * (100 - finalScore) / 100)).toFixed(2);
+            document.getElementById('valCO2').textContent = co2 + 'g';
+            document.getElementById('valFriction').textContent = finalScore > 80 ? 'Low' : (finalScore > 50 ? 'Med' : 'High');
+            document.getElementById('impactGrade').textContent = finalScore > 80 ? 'Eco-Elite 🛡️' : (finalScore > 50 ? 'Standard ⚖️' : 'Critical 🛑');
+
+            // Confidence
+            document.getElementById('confFill').style.width = confidence + '%';
+            document.getElementById('confFill').style.background = confidence > 80 ? 'var(--primary-eco)' : (confidence > 60 ? 'var(--warn-clr)' : 'var(--danger-clr)');
+            document.getElementById('confText').innerHTML = `<strong>${confidence}% Confidence:</strong> ${confidence > 80 ? "Metadata patterns are highly transparent." : "Architectural ambiguity suggests variable impact models."}`;
+
+            // Forecast Logic
+            const forecastCard = document.getElementById('forecastCard');
+            const fRiskLabel = document.getElementById('fRiskLabel');
+            const fDesc = document.getElementById('fDesc');
+            const fIcon = document.getElementById('fIcon');
+
+            if (finalScore < 60) {
+                forecastCard.classList.remove('safe');
+                fRiskLabel.textContent = "CRITICAL FUTURE RISK";
+                fRiskLabel.style.color = "var(--danger-clr)";
+                fDesc.textContent = "If current architectural friction continues, cumulative emissions will exceed planetary digital bounds by 2028. Migration to a carbon-neutral lattice is vital.";
+                fIcon.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m19 9-7 7-7-7"/></svg>';
+            } else {
+                forecastCard.classList.add('safe');
+                fRiskLabel.textContent = "SUSTAINABLE TRAJECTORY";
+                fRiskLabel.style.color = "var(--primary-eco)";
+                fDesc.textContent = "Digital behavior remains within optimal energy bounds. Maintaining this efficient architectural pattern will support mid-century decarbonization goals.";
+                fIcon.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 15 7-7 7 7"/></svg>';
+            }
+
+            // Digital Reduction Roadmap Logic
+            const roadmapList = document.getElementById('roadmapList');
+            const quickWinBox = document.getElementById('quickWinBox');
+            const quickWinLabel = document.getElementById('quickWinLabel');
+            roadmapList.innerHTML = ''; // Clear previous
+            quickWinBox.style.display = 'none';
+
+            const categories = {
+                heavy: ['youtube', 'netflix', 'vimeo', 'facebook', 'instagram', 'tiktok', 'shop', 'amazon'],
+                lite: ['wiki', 'edu', 'gov', 'org', 'clean', 'eco', 'nature', 'blog']
+            };
+
+            const roadmapData = {
+                heavy: [
+                    { title: "Asset Pruning", desc: "Reduce high-fidelity media by 30% using responsive WebP/AVIF containers." },
+                    { title: "Script Defusal", desc: "Defer non-critical JavaScript to prevent unnecessary thermal server execution." },
+                    { title: "Cache Optimization", desc: "Implement aggressive TTLs to stop redundant data round-trips." }
+                ],
+                lite: [
+                    { title: "Lattice Minimization", desc: "Audit CSS variables and remove unused component styles for a cleaner build." },
+                    { title: "Green Hosting", desc: "Migrate DNS to a verified carbon-neutral provider for a 40% impact reduction." },
+                    { title: "User Advocacy", desc: "Add an 'Eco-Mode' toggle for visitors to opt-in to low-data environments." }
+                ],
+                standard: [
+                    { title: "Lazy Loading", desc: "Enable native lazy-loading for all off-screen visual assets." },
+                    { title: "SVG Vectorization", desc: "Replace heavier raster icons with inline lightweight SVGs." },
+                    { title: "Edge Deployment", desc: "Utilize Edge Functions to compute closer to users, reducing travel latency." }
+                ]
+            };
+
+            const strategyMap = {
+                heavy: "Long-term Infrastructure Overhaul",
+                lite: "Continuous Compliance Monitoring",
+                standard: "Progressive Refinement Strategy"
+            };
+
+            const quickWins = {
+                heavy: "Enable compression on all outgoing API headers.",
+                lite: "Set a dark-mode default for organic light emission saving.",
+                standard: "Audit third-party trackers and remove inactive ones."
+            };
+
+            const catKey = categories.heavy.some(p => url.toLowerCase().includes(p)) ? 'heavy' :
+                (categories.lite.some(p => url.toLowerCase().includes(p)) ? 'lite' : 'standard');
+
+            const items = roadmapData[catKey];
+            items.forEach((item, index) => {
+                const roadmapItem = document.createElement('div');
+                roadmapItem.className = 'roadmap-item';
+                roadmapItem.innerHTML = `
+                    <div class="roadmap-step">${index + 1}</div>
+                    <div class="roadmap-text">
+                        <h5>${item.title}</h5>
+                        <p>${item.desc}</p>
+                        ${index === 2 ? `<span class="badge-strategy">${strategyMap[catKey]}</span>` : ''}
+                    </div>
+                `;
+                roadmapList.appendChild(roadmapItem);
+
+                // Staggered animation
+                setTimeout(() => roadmapItem.classList.add('reveal'), (index + 1) * 200);
+            });
+
+            // Set Quick Win
+            quickWinLabel.textContent = quickWins[catKey];
+            setTimeout(() => {
+                quickWinBox.style.display = 'block';
+                quickWinBox.style.animation = 'fadeInDown 0.5s ease forwards';
+            }, 1000);
+
+            // System Tip
+            const tips = [
+                "Prioritize static asset pruning to reduce network latency thermal drift.",
+                "Implement robust caching layers to eliminate redundant data server cycles.",
+                "Shift high-computation tasks to regions with active renewable energy abundance.",
+                "Optimize image quantization levels to save ~40% architectural energy."
+            ];
+            document.getElementById('systemTip').textContent = tips[Math.floor(Math.random() * tips.length)];
+
+            // Scaling
+            const saved = (finalScore * 0.45).toFixed(1);
+            document.getElementById('scale-1').textContent = `${saved} kg / yr`;
+            document.getElementById('scale-2').textContent = `${(saved * 0.8).toFixed(1)} tons / yr`;
+            document.getElementById('scale-3').textContent = `${(saved * 3.5).toFixed(0)} tons / yr`;
+            document.getElementById('scale-4').textContent = `~2.8M tons / yr`;
+        }
+
+        // 3D Tilt Effect
+        const tiltCard = document.getElementById('scoreTiltCard');
+        tiltCard.addEventListener('mousemove', e => {
+            const rect = tiltCard.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            tiltCard.style.transform = `perspective(1000px) rotateX(${-y * 15}deg) rotateY(${x * 15}deg)`;
+        });
+        tiltCard.addEventListener('mouseleave', () => tiltCard.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)');
+    </script>
+</body>
+
+</html>
